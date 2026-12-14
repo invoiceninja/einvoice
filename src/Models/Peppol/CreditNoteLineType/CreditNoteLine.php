@@ -27,6 +27,7 @@ use InvoiceNinja\EInvoice\Models\Peppol\PriceExtensionType\ItemPriceExtension;
 use InvoiceNinja\EInvoice\Models\Peppol\PriceType\Price;
 use InvoiceNinja\EInvoice\Models\Peppol\PricingReferenceType\PricingReference;
 use InvoiceNinja\EInvoice\Models\Peppol\QuantityType\CreditedQuantity;
+use InvoiceNinja\EInvoice\Models\Peppol\ResponseType\DiscrepancyResponse;
 use InvoiceNinja\EInvoice\Models\Peppol\TaxTotalType\TaxTotal;
 use InvoiceNinja\EInvoice\Models\Peppol\TaxTotalType\WithholdingTaxTotal;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -96,6 +97,10 @@ class CreditNoteLine
 	/** @var OrderLineReference[] */
 	#[SerializedName('cac:OrderLineReference')]
 	public array $OrderLineReference;
+
+	/** @var DiscrepancyResponse[] */
+	#[SerializedName('cac:DiscrepancyResponse')]
+	public array $DiscrepancyResponse;
 
 	/** @var DespatchLineReference[] */
 	#[SerializedName('cac:DespatchLineReference')]

@@ -330,12 +330,20 @@ class EInvoice
             // Default to Invoice for XML
             return Invoice::class;
         } else {
-            // For JSON, check for CreditNoteTypeCode
+            // Accept both application JSON and the prefixed names emitted by encode().
             $data = json_decode($document, true);
-            if (is_array($data) && isset($data['CreditNoteTypeCode'])) {
+            if (isset($data['CreditNoteTypeCode']) || isset($data['cbc:CreditNoteTypeCode'])) {
                 return CreditNote::class;
             }
-            // Default to Invoice for JSON
+            if (isset($data['InvoiceTypeCode']) || isset($data['cbc:InvoiceTypeCode'])) {
+                return Invoice::class;
+            }
+            // Partial credit settings can precede assignment of a document type code.
+            if (isset($data['DiscrepancyResponse']) || isset($data['cac:DiscrepancyResponse'])
+                || isset($data['CreditNoteLine']) || isset($data['cac:CreditNoteLine'])) {
+                return CreditNote::class;
+            }
+
             return Invoice::class;
         }
     }

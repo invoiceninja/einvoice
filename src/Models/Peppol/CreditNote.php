@@ -43,6 +43,7 @@ use InvoiceNinja\EInvoice\Models\Peppol\PaymentTermsType\PaymentTerms;
 use InvoiceNinja\EInvoice\Models\Peppol\PaymentType\PrepaidPayment;
 use InvoiceNinja\EInvoice\Models\Peppol\PeriodType\InvoicePeriod;
 use InvoiceNinja\EInvoice\Models\Peppol\ProjectReferenceType\ProjectReference;
+use InvoiceNinja\EInvoice\Models\Peppol\ResponseType\DiscrepancyResponse;
 use InvoiceNinja\EInvoice\Models\Peppol\SignatureType\Signature;
 use InvoiceNinja\EInvoice\Models\Peppol\SupplierPartyType\AccountingSupplierParty;
 use InvoiceNinja\EInvoice\Models\Peppol\SupplierPartyType\SellerSupplierParty;
@@ -159,6 +160,10 @@ class CreditNote
 	/** @var InvoicePeriod[] */
 	#[SerializedName('cac:InvoicePeriod')]
 	public array $InvoicePeriod;
+
+	/** @var DiscrepancyResponse[] */
+	#[SerializedName('cac:DiscrepancyResponse')]
+	public array $DiscrepancyResponse;
 
 	/** @var OrderReference */
 	#[SerializedName('cac:OrderReference')]
